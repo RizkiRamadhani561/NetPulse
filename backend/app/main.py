@@ -13,13 +13,14 @@ from alembic import command
 from alembic.config import Config
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, StringConstraints, field_validator
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.auth import get_client_ip, check_rate_limit, check_lockout, record_login_attempt
 from app.db.models import Setting, User, UserSession
 from app.db.session import create_database_engine, create_session_factory, session_dependency
 
