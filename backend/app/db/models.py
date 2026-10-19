@@ -30,6 +30,17 @@ class UserSession(Base):
     )
 
 
+class LoginAttempt(Base):
+    __tablename__ = "login_attempts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ip_address: Mapped[str] = mapped_column(String(45), index=True)
+    email: Mapped[str | None] = mapped_column(String(255), index=True, nullable=True)
+    success: Mapped[bool] = mapped_column(default=False, index=True)
+    attempted_at: Mapped[datetime] = mapped_column(default=datetime.utcnow, index=True)
+
+
+
 class Setting(Base):
     __tablename__ = "settings"
 

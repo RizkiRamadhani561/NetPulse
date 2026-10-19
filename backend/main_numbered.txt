@@ -1,0 +1,60 @@
+161|            session.commit()
+162|        except IntegrityError:
+163|            session.rollback()
+164|            return setup_already_complete_response()
+165|        return SetupCompleteResponse(
+166|            setup_complete=True,
+167|            admin={"username": request.username, "role": "admin"},
+168|        )
+169|
+170|    @app.post("/api/v1/auth/login", tags=["auth"])
+171|    def login(
+172|        request: LoginRequest, session: Annotated[Session, Depends(get_session)]
+173|    ) -> JSONResponse:
+174|        user = session.scalar(select(User).where(User.username == request.username))
+175|        try:
+176|            password_valid = user is not None and password_hasher.verify(
+177|                user.password_hash, request.password
+178|            )
+179|        except VerificationError:
+180|            password_valid = False
+181|        if not password_valid:
+182|            return invalid_credentials_response()
+183|
+184|        assert user is not None
+185|        token = secrets.token_urlsafe(32)
+186|        max_age = 60 * 60 * 24 * (30 if request.remember_me else 1)
+187|        session.add(
+188|            UserSession(
+189|                user_id=user.id,
+190|                token_hash=hashlib.sha256(token.encode()).hexdigest(),
+191|                expires_at=datetime.now(UTC) + timedelta(seconds=max_age),
+192|            )
+193|        )
+194|        session.commit()
+195|        response = JSONResponse({"user": {"username": user.username, "role": user.role}})
+196|        response.set_cookie(
+197|            key="netpulse_session",
+198|            value=token,
+199|            max_age=max_age,
+200|            httponly=True,
+201|            samesite="lax",
+202|            secure=os.environ.get("SECURE_COOKIES", "false").lower() == "true",
+203|        )
+204|        return response
+205|
+206|    return app
+207|
+208|
+209|def setup_already_complete_response() -> JSONResponse:
+210|    return JSONResponse(
+211|        status_code=409,
+212|        content={
+213|            "error": {
+214|                "code": "setup_already_complete",
+215|                "message": "Initial setup has already been completed.",
+216|                "details": None,
+217|            }
+218|        },
+219|    )
+220|
