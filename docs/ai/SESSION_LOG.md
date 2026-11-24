@@ -1,5 +1,22 @@
 # Session Log
 
+## 2026-11-24 (WIB) — Local admin password reset utility
+
+- Browser returned HTTP 401 for `admin`; read-only database inspection confirmed the local admin username is `ikii`.
+- Added `backend/scripts/reset_admin_password.py`, which prompts for a new password with `getpass`, validates confirmation and the 12-character minimum, and updates only the Argon2 password hash for `ikii`.
+- No password was received or stored in chat. The utility passed Python syntax compilation; the operator must run it locally to enter the new password.
+
+## 2026-11-24 (WIB) — Complete AUTH-02 MVP slice and UI kit integration
+
+- Booted from the repository state: Phase 1 was active, AUTH-02 state text was stale, and the working tree contained login/UI-kit/dashboard changes.
+- Double-check found the rate-limit helpers imported but unused in `backend/app/main.py`; login also had a frontend/API contract mismatch (`email` plus token body versus `username` plus HttpOnly cookie).
+- Added endpoint enforcement and recording, a same-origin Next.js login proxy, corrected login form semantics and error handling, restored the setup root route, and imported the supplied UI kit stylesheet.
+- Fixed dashboard icon/type mismatches exposed by TypeScript and added the symbols referenced by the layout. Removed the Python 3.14 `utcnow()` deprecation from auth tracking.
+- Evidence: Ruff and mypy pass; 29 backend tests pass; frontend typecheck and Next production build pass; editor diagnostics report no errors; desktop login browser snapshot was inspected.
+- The first production build attempt was invalidated by a concurrently running dev server corrupting `.next`; the generated `frontend/.next` directory was removed and the serial clean build then passed with routes `/`, `/auth/login`, `/api/setup`, `/api/health`, and `/api/v1/auth/login`.
+- The project quick verifier initially found four structural token/config failures; setting `jsx: react-jsx`, adding the required design aliases, and adding the reduced-motion rule produced a clean 0-failure/0-warning quick report.
+- Partial/remaining: production axe harness generated an empty audit result, mobile screenshot inspection did not complete, Docker is still deferred, and AUTH-03/AUTH-04 remain for Phase 1.
+
 ## 2026-10-16 (WIB) — Initial GitHub push and Phase 0 foundation
 
 - Checked the remote repository: private repository, default branch `main`, and an initially empty tree. The user changed visibility to private during the process.
@@ -218,4 +235,10 @@
 
 - Operator logs showed repeated `POST /api/v1/setup` 422 responses. Root cause: the wizard's non-submit navigation could bypass the step-2 browser constraints, then submit empty or short credentials after those inputs were unmounted.
 - The wizard now validates its retained state before moving past credentials and once more before POST, exposes a localized validation message for 422, and provides a password visibility control. Node 24 typecheck and production build passed.
+
+### Dashboard styling repair — 2026-11-24
+
+- Browser verification showed the dashboard React component rendered correctly, but its semantic classes (`app-shell`, `sidebar`, `metric-card`, `panel`, and related states) had no matching CSS in the loaded bundle. The result was an unstyled text-like page after successful login.
+- Added the missing dashboard shell styles to `frontend/src/app/globals.css`: dark operations-console layout, navigation, metric cards, empty graph state, setup checklist, activity/version panels, focusable controls, and responsive breakpoints for tablet/mobile widths.
+- Browser hot-reload verification confirmed the dashboard styles are now applied. Frontend typecheck and editor diagnostics passed; production build remains part of the final verification sweep.
 

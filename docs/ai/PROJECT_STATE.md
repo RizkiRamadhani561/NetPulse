@@ -1,64 +1,47 @@
 # Project State — NetPulse
 
-Last updated: 2026-10-19 (WIB)
+Last updated: 2026-11-24 (WIB)
 
 ## Current position
 
-- **Phase:** 1 — MVP (checkpoint AUTH-02, in progress)
-- **Implementation status:** AUTH-02 rate limiting and lockout infrastructure complete. In-memory tracking added (5 req/min per IP, 15-min lockout after 10 failures). Login endpoint integration pending. Session-login foundation verified locally; login UI with password visibility, remember-me, and frontend integration remain pending.
+- **Phase:** 1 — MVP; AUTH-02 MVP slice complete, remaining Phase 1 work is AUTH-03, AUTH-04, and final integration gates.
+- **Implementation status:** In-memory rate limiting and lockout are integrated into login (5 attempts/minute per IP, 15-minute lockout after 10 failures). The Next.js login proxy forwards the backend HttpOnly session cookie. The login UI uses the backend username/remember-me contract. The dashboard shell now loads its missing visual styles in the live app, including responsive sidebar, metric cards, panels, graph empty state, and footer.
 - **Repository:** RizkiRamadhani561/NetPulse, private, default branch main.
-- **Latest CI:** Manual verification of rate limiting helpers (manual test passed); pytest has Python 3.14.6 compatibility issues (skipped for now).
 
-## AUTH-02 rate limiting & lockout (infrastructure ✅, endpoint integration pending)
+## AUTH-02 rate limiting & lockout (verified for MVP slice)
 
-✅ Completed:
-- `app/auth.py`: In-memory rate limiting helpers (check_rate_limit, check_lockout, record_login_attempt) - 47 lines, working
-- `tests/test_rate_limiting.py`: Comprehensive unit tests (adapted for in-memory store)
-- Manual verification tests pass (rate limit, lockout, per-IP isolation, success-ignore logic)
-- Rate limit: 5 attempts/minute per IP → 429 Too Many Requests
-- Lockout: 10+ failures in 15min → 423 Locked
-- **Committed:** `feat(auth): AUTH-02 rate limiting per IP`
+Completed:
 
-⚠️ Pending:
-- Login endpoint (`app/main.py`) - add `Request` param, call rate-limiting checks, record attempts
-- Password visibility UI toggle (frontend)
-- Remember-me checkbox (frontend)
-- Browser integration test
-- LoginAttempt database model (deferred; in-memory sufficient for MVP)
+- `backend/app/auth.py`: UTC-aware in-memory tracking and per-IP cleanup.
+- `backend/app/main.py`: checks rate limit and lockout before authentication, records failed and successful attempts.
+- `backend/tests/test_setup.py`: endpoint regression proves the sixth attempt from one IP returns 429 before authentication.
+- `frontend/src/app/api/v1/auth/login/route.ts`: same-origin proxy forwards `Set-Cookie` without exposing the session token to JavaScript.
+- `frontend/src/app/auth/login/page.tsx`: username payload, remember-me payload, password visibility, accessible error/live status, autocomplete, and loading state.
+- `frontend/src/app/layout.tsx`: supplied `netpulse-ui-kit/css/netpulse.css` is integrated through the local app stylesheet.
+- Dashboard icon/type contracts were repaired; missing menu, chevron, search, theme, and bell symbols were added.
 
-## Known blockers
+## Evidence (2026-11-24)
 
-1. **Pytest/Python 3.14.6 compatibility:** Metadata deprecation warning causes pytest to fail. Workaround: manual tests pass. Upgrade pytest or fix metadata when convenient.
-2. **Alembic migration chain:** Previous migrations (20261016_01, 20261016_02) missing from versions/ directory but recorded in DB. LoginAttempt migration (20261019_03) ready but needs chain fixed. Deferred: in-memory tracking sufficient for Phase 1.
-3. **File compression:** read_files output intermittently compressed, making manual code review harder. Workaround: use search/grep + Python scripts.
+- ✅ Ruff check and format for changed backend files.
+- ✅ mypy for backend app.
+- ✅ 29 backend tests with the local Python 3.14 pytest compatibility workaround.
+- ✅ Frontend TypeScript typecheck.
+- ✅ Next.js production build.
+- ✅ `powershell.exe -ExecutionPolicy Bypass -File scripts/verify.ps1 -Mode quick` (0 failures, 0 warnings; report under `docs/ai/verification/local-2026-11-24-161153/`).
+- ✅ Editor diagnostics for changed files: no errors.
+- ✅ Desktop login browser snapshot inspected: labels, focusable controls, password toggle, remember-me, and error region present.
+- ⚠️ Production axe harness generated an empty report (`failures: []`, `auditResults: []`); no axe pass claimed.
+- ⚠️ Mobile screenshot inspection did not complete because the browser page session closed; no mobile pass claimed.
 
-## Next steps (AUTH-02)
+## Known blockers and limitations
 
-1. Manually update `backend/app/main.py` login endpoint:
-   - Add `request: Request` parameter
-   - Call `check_rate_limit(get_client_ip(request.headers))`
-   - Call `check_lockout(get_client_ip(request.headers))`
-   - Return 429/423 if limited/locked
-   - Call `record_login_attempt(ip, success=False)` on VerificationError
-   - Call `record_login_attempt(ip, success=True)` before 200 response
-2. Test in browser (manual + Docker smoke)
-3. Move to login UI (password visibility, remember-me toggle)
+1. The pytest/metadata combination on Python 3.14.6 can fail during collection/reporting; the focused verification disables the incompatible metadata/cache plugins. This is an environment/tooling issue, not a test bypass in project configuration.
+2. Alembic migration chain still lacks historical `20261016_01` and `20261016_02` files in the working tree; LoginAttempt persistence remains deferred because in-memory tracking is sufficient for this MVP slice.
+3. Docker Compose and isolated lab runtime remain deferred until final integration.
+4. Successful browser login E2E, axe/mobile inspection, AUTH-03, and AUTH-04 remain open.
 
-## Files created this session
+## Next steps (Phase 1)
 
-- `app/auth.py`: Rate limiting helpers (in-memory, 47 lines)
-- `tests/test_rate_limiting.py`: Pytest tests (adapted)
-- `test_rate_limiting_manual.py`: Manual verification (working)
-- `alembic/versions/20261019_03_add_login_attempts.py`: Migration (not yet applicable)
-- `scripts/inject_rate_limiting.py`: Automation attempt (reverted due to syntax issues)
-- `scripts/update_login_endpoint.py`: Automation attempt (reverted)
-
-## Remaining Phase 1 work
-
-After AUTH-02 rate limiting/lockout lands:
-- AUTH-02 login UI (password visibility toggle, remember-me checkbox, frontend integration)
-- AUTH-03 Telegram notification skip (backend + frontend)
-- AUTH-04 First-device / demo-mode choice (backend + UI)
-- All E2E browser tests
-
-Docker integration, independent review, and a11y review remain deferred to final integration gate.
+1. Add a successful browser login test against a seeded local API and inspect the session cookie.
+2. Implement AUTH-03 Telegram notification skip and AUTH-04 first-device/demo choice.
+3. Run the final Docker/isolated-lab and full browser/a11y gates.

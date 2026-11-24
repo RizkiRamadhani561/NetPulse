@@ -20,7 +20,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.auth import get_client_ip, check_rate_limit, check_lockout, record_login_attempt
+from app.auth import check_lockout, check_rate_limit, get_client_ip, record_login_attempt
 from app.db.models import Setting, User, UserSession
 from app.db.session import create_database_engine, create_session_factory, session_dependency
 
@@ -170,8 +170,27 @@ def create_app(database_url: str | None = None) -> FastAPI:
 
     @app.post("/api/v1/auth/login", tags=["auth"])
     def login(
-        request: LoginRequest, session: Annotated[Session, Depends(get_session)]
+        http_request: Request,
+        request: LoginRequest,
+        session: Annotated[Session, Depends(get_session)],
     ) -> JSONResponse:
+        client_ip = get_client_ip(dict(http_request.headers))
+        limited, _ = check_rate_limit(client_ip)
+        if limited:
+            return login_throttled_response(
+                429,
+                "rate_limit_exceeded",
+                "Too many login attempts. Try again in 1 minute.",
+            )
+
+        locked, _ = check_lockout(client_ip)
+        if locked:
+            return login_throttled_response(
+                423,
+                "account_locked",
+                "Too many failed login attempts. Try again in 15 minutes.",
+            )
+
         user = session.scalar(select(User).where(User.username == request.username))
         try:
             password_valid = user is not None and password_hasher.verify(
@@ -180,9 +199,11 @@ def create_app(database_url: str | None = None) -> FastAPI:
         except VerificationError:
             password_valid = False
         if not password_valid:
+            record_login_attempt(client_ip, success=False)
             return invalid_credentials_response()
 
         assert user is not None
+        record_login_attempt(client_ip, success=True)
         token = secrets.token_urlsafe(32)
         max_age = 60 * 60 * 24 * (30 if request.remember_me else 1)
         session.add(
@@ -230,6 +251,13 @@ def invalid_credentials_response() -> JSONResponse:
                 "details": None,
             }
         },
+    )
+
+
+def login_throttled_response(status_code: int, code: str, message: str) -> JSONResponse:
+    return JSONResponse(
+        status_code=status_code,
+        content={"error": {"code": code, "message": message, "details": None}},
     )
 
 

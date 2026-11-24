@@ -5,16 +5,21 @@ from pathlib import Path
 
 import httpx
 import pytest
+from app.auth import _login_attempts
 from app.main import create_app, database_url_or_default
 from argon2 import PasswordHasher
 
 
 async def request(
-    app: object, method: str, path: str, payload: dict[str, str] | None = None
+    app: object,
+    method: str,
+    path: str,
+    payload: dict[str, object] | None = None,
+    headers: dict[str, str] | None = None,
 ) -> httpx.Response:
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as client:
-        return await client.request(method, path, json=payload)
+        return await client.request(method, path, json=payload, headers=headers)
 
 
 def test_database_url_uses_explicit_value_then_environment_then_safe_default(
@@ -184,3 +189,37 @@ def test_login_sets_an_http_only_session_cookie(tmp_path: Path) -> None:
     assert "httponly" in response.headers["set-cookie"].lower()
     assert "samesite=lax" in response.headers["set-cookie"].lower()
     assert "CorrectHorseBatteryStaple" not in response.headers["set-cookie"]
+
+
+def test_login_rate_limit_is_enforced_before_authentication(tmp_path: Path) -> None:
+    _login_attempts.clear()
+    app = create_app(f"sqlite:///{tmp_path / 'netpulse.db'}")
+    asyncio.run(
+        request(
+            app,
+            "POST",
+            "/api/v1/setup",
+            {
+                "language": "en",
+                "timezone": "UTC",
+                "username": "admin",
+                "password": "CorrectHorseBatteryStaple!42",
+            },
+        )
+    )
+
+    responses = [
+        asyncio.run(
+            request(
+                app,
+                "POST",
+                "/api/v1/auth/login",
+                {"username": "admin", "password": "wrong"},
+                headers={"x-forwarded-for": "192.0.2.10"},
+            )
+        )
+        for _ in range(6)
+    ]
+
+    assert [response.status_code for response in responses] == [401, 401, 401, 401, 401, 429]
+    _login_attempts.clear()

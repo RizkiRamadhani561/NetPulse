@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="262" height="52" viewBox="0 0 262 52" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">NetPulse</title><desc id="desc">NetPulse routed signal mark and wordmark.</desc>
+  <g stroke="#63E6D2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 28h8l6-13 8 25 8-17 5 9h10"/>
+    <path d="M16 10l5 5M42 32l7 7" stroke-width="2" opacity=".72"/>
+    <circle cx="7" cy="28" r="3.2" fill="#0D151E"/>
+    <circle cx="52" cy="32" r="3.2" fill="#0D151E"/>
+    <circle cx="21" cy="15" r="2.6" fill="#63E6D2" stroke="none"/>
+  </g>
+  <path d="M63 14h2.9v24H63z" fill="#2B3B4D"/>
+  <text x="76" y="34" font-family="Inter, Manrope, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="-1.15" fill="#F2F7FA">Net<tspan fill="#63E6D2">Pulse</tspan></text>
+</svg>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="description" content="NetPulse UI Kit — a practical network monitoring dashboard design system.">
+  <title>NetPulse — UI System Preview</title>
+  <link rel="icon" type="image/svg+xml" href="assets/netpulse-mark.svg">
+  <link rel="stylesheet" href="css/netpulse.css">
+</head>
+<body>
+  <!-- Inline symbols let the interface icons inherit CSS currentColor and scale cleanly. -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="np-sr-only" aria-hidden="true">
+    <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="10.5" width="7" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-devices" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 20h8M12 16v4M7 9h4M7 12h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.8 7.2 6.3 15.8M13.2 7.2l4.5 8.6M7.5 18h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-alerts" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-analytics" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-7M22 20V8M2 20h20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m19.4 13.5 1.1.9-1.6 2.8-1.4-.5a7.5 7.5 0 0 1-1.7 1l-.2 1.5h-3.2l-.3-1.5a7.5 7.5 0 0 1-1.7-1l-1.4.5-1.6-2.8 1.1-.9a7.8 7.8 0 0 1 0-2l-1.1-.9 1.6-2.8 1.4.5a7.5 7.5 0 0 1 1.7-1l.3-1.5h3.2l.2 1.5a7.5 7.5 0 0 1 1.7 1l1.4-.5 1.6 2.8-1.1.9a7.8 7.8 0 0 1 0 2Z" transform="translate(-1 -1)" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 20v-1.5A4.5 4.5 0 0 1 8 14h2a4.5 4.5 0 0 1 4.5 4.5V20M16 5.5a3 3 0 0 1 0 5.8M17 14h.5a4 4 0 0 1 4 4v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.7 9a2.4 2.4 0 1 1 4.2 1.6c-1 1-1.9 1.2-1.9 2.7M12 17.1v.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="13" width="16" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 7h.01M8 17h.01M12 7h4M12 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 18h2a3 3 0 0 0 3-3v-3a3 3 0 0 1 3-3h1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <div class="np-app">
+    <aside class="np-sidebar" id="np-sidebar" aria-label="Main navigation">
+      <a class="np-brand" href="#overview" aria-label="NetPulse home">
+        <span class="np-brand__mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 64 52" fill="none"><path d="M4 28h10l7-15 9 29 9-20 6 10h14" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="28" r="3" fill="currentColor"/><circle cx="58" cy="32" r="3" fill="currentColor"/></svg>
+        </span>
+        <span><span class="np-brand__word">Net<span>Pulse</span></span><p class="np-brand__meta">Network operations</p></span>
+      </a>
+
+      <div class="np-workspace">
+        <span class="np-workspace__badge">NP</span>
+        <div class="np-workspace__text"><p class="np-workspace__name">Operations workspace</p><p class="np-workspace__sub">Jakarta · Production</p></div>
+        <svg class="np-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
+      </div>
+
+      <nav aria-label="Primary">
+        <div class="np-nav-group">
+          <p class="np-nav-label">Monitor</p>
+          <ul class="np-nav">
+            <li><a class="np-nav__link" href="#overview" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-overview"/></svg>Overview</a></li>
+            <li><a class="np-nav__link" href="#devices"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-devices"/></svg>Devices<span class="np-nav__count">128</span></a></li>
+            <li><a class="np-nav__link" href="#topology"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-network"/></svg>Network map</a></li>
+            <li><a class="np-nav__link" href="#alerts"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-alerts"/></svg>Incidents<span class="np-nav__count">3</span></a></li>
+          </ul>
+        </div>
+        <div class="np-nav-group">
+          <p class="np-nav-label">Analyze</p>
+          <ul class="np-nav">
+            <li><a class="np-nav__link" href="#analytics"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-analytics"/></svg>Performance</a></li>
+            <li><a class="np-nav__link" href="#reports"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-route"/></svg>Path analysis</a></li>
+          </ul>
+        </div>
+        <div class="np-nav-group">
+          <p class="np-nav-label">Manage</p>
+          <ul class="np-nav">
+            <li><a class="np-nav__link" href="#team"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-users"/></svg>Team access</a></li>
+            <li><a class="np-nav__link" href="#settings"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-settings"/></svg>Settings</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="np-sidebar__bottom">
+        <section class="np-service-card" aria-label="Monitoring service capacity">
+          <div class="np-service-card__head"><p class="np-service-card__title">Monitoring coverage</p><span class="np-badge np-badge--success">Good</span></div>
+          <p class="np-service-card__caption">92 of 128 nodes reporting within the last 60 seconds.</p>
+          <div class="np-service-card__meter" role="progressbar" aria-label="Nodes reporting" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+        </section>
+        <div class="np-sidebar__footer">
+          <div class="np-avatar" aria-hidden="true">MR</div>
+          <div class="np-user"><p class="np-user__name">M. Rizki Ramadhani</p><p class="np-user__role">Operations admin</p></div>
+          <button class="np-btn np-btn--quiet np-btn--icon np-btn--sm" aria-label="Open account menu"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron"/></svg></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="np-main" id="overview">
+      <header class="np-topbar">
+        <div class="np-topbar__left">
+          <button class="np-btn np-btn--secondary np-btn--icon np-mobile-menu" type="button" id="np-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="np-sidebar"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+          <div class="np-breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong>Overview</strong></div>
+        </div>
+        <div class="np-topbar__actions">
+          <label class="np-search"><svg class="np-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg><span class="np-sr-only">Search</span><input type="search" placeholder="Search devices, alerts…" aria-label="Search devices and alerts"><kbd class="np-kbd">⌘ K</kbd></label>
+          <span class="np-topbar__divider" aria-hidden="true"></span>
+          <button class="np-btn np-btn--secondary np-btn--icon" type="button" id="np-theme-toggle" aria-label="Switch to light theme" title="Toggle light / dark theme"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-theme"/></svg></button>
+          <button class="np-btn np-btn--secondary np-btn--icon" type="button" aria-label="Notifications"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bell"/></svg></button>
+        </div>
+      </header>
+
+      <div class="np-page">
+        <section class="np-page-head" aria-labelledby="np-page-title">
+          <div class="np-page-head__copy">
+            <p class="np-eyebrow">Monday · 19 October 2026</p>
+            <h1 class="np-h1" id="np-page-title">Network overview</h1>
+            <p class="np-page-head__desc">A clear view of network health, device availability, and the events that need attention.</p>
+          </div>
+          <div class="np-page-head__actions">
+            <span class="np-status"><span class="np-status__dot"></span>Collector online</span>
+            <button class="np-btn np-btn--secondary np-btn--hide-mobile" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Last 24 hours<svg class="np-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron"/></svg></button>
+            <button class="np-btn np-btn--primary" type="button" id="np-add-device"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add device</button>
+          </div>
+        </section>
+
+        <section class="np-kpi-grid" aria-label="Network key performance indicators">
+          <article class="np-card np-kpi"><div class="np-kpi__top"><span class="np-kpi__label">Monitored devices</span><span class="np-kpi__icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-devices"/></svg></span></div><p class="np-kpi__value">128</p><div class="np-kpi__foot"><span class="np-trend"><svg class="np-icon-sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>+8.4%</span><span>vs. previous week</span></div></article>
+          <article class="np-card np-kpi"><div class="np-kpi__top"><span class="np-kpi__label">Network availability</span><span class="np-kpi__icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-network"/></svg></span></div><p class="np-kpi__value">99.94<span style="font-size:.9rem;letter-spacing:-.02em">%</span></p><div class="np-kpi__foot"><span class="np-trend">Within SLA</span><span>30-day rolling</span></div></article>
+          <article class="np-card np-kpi"><div class="np-kpi__top"><span class="np-kpi__label">Median latency</span><span class="np-kpi__icon"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-clock"/></svg></span></div><p class="np-kpi__value">18<span style="font-size:.9rem;letter-spacing:-.02em"> ms</span></p><div class="np-kpi__foot"><span class="np-trend">−3 ms</span><span>vs. previous hour</span></div></article>
+          <article class="np-card np-kpi"><div class="np-kpi__top"><span class="np-kpi__label">Open incidents</span><span class="np-kpi__icon" style="color:var(--np-warning);background:var(--np-warning-wash)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-alerts"/></svg></span></div><p class="np-kpi__value">03</p><div class="np-kpi__foot"><span class="np-badge np-badge--warning">2 warning</span><span class="np-badge np-badge--danger">1 critical</span></div></article>
+        </section>
+
+        <div class="np-grid-main">
+          <div class="np-stack">
+            <section class="np-card np-card--chart" id="analytics" aria-labelledby="np-traffic-title">
+              <div class="np-card__head"><div><h2 class="np-card__title" id="np-traffic-title">Traffic and response time</h2><p class="np-card__desc">Network throughput · last 12 hours</p></div><button class="np-btn np-btn--quiet np-btn--sm np-card__action" type="button">View report<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button></div>
+              <div class="np-card__body" style="padding:15px 20px 0"><div class="np-chart-legend"><span><i></i>Inbound traffic</span><span><i></i>Outbound traffic</span></div></div>
+              <div class="np-chart" role="img" aria-label="Illustrative bar chart showing inbound traffic higher than outbound traffic over twelve hours">
+                <div class="np-chart__col"><i class="np-chart__bar" style="height:34%"></i><i class="np-chart__bar np-chart__bar--secondary" style="height:23%"></i></div><div class="np-chart__col"><i class="np-chart__bar" style="height:43%"></i><i class="np-chart__bar np-chart__bar--secondary" style="height:29%"></i></div><div class="np-chart__col"><i class="np-chart__bar" style="height:38%"></i><i class="np-chart__bar np-chart__bar--secondary" style="height:27%"></i></div><div class="np-chart__col"><i class="np-chart__bar" style="height:53%"></i><i class="np-chart__bar np-chart__bar--secondary" style="height:31%"></i></div><div class="np-chart__col"><i class="np-chart__bar" style="height:48%"></i><i class="np-chart__bar np-chart__bar--secondary" style="height:35%"></i></div><div class="np-chart__col"><i class="np-chart__bar" style="height:62%"></i><i class="np-chart__bar np-chart__bar--secondary" style="height:42%"></i></div><div class="np-chart__col"><i class="np-chart__bar" style="height:56%"></i><i class="np-chart__bar np-chart__bar--secondary" style="height:38%"></i></div><div class="np-chart__col"><i class="np-chart__bar" style="height:71%"></i><i class="np-chart__bar np-chart__bar--secondary" style="height:44%"></i></div><div class="np-chart__col"><i class="np-chart__bar" style="height:65%"></i><i class="np-chart__bar np-chart__bar--secondary" style="height:39%"></i></div><div class="np-chart__col"><i class="np-chart__bar" style="height:82%"></i><i class="np-chart__bar np-chart__bar--secondary" style="height:58%"></i></div><div class="np-chart__col"><i class="np-chart__bar" style="height:74%"></i><i class="np-chart__bar np-chart__bar--secondary" style="height:51%"></i></div><div class="np-chart__col"><i class="np-chart__bar" style="height:88%"></i><i class="np-chart__bar np-chart__bar--secondary" style="height:61%"></i></div>
+              </div>
+              <div class="np-chart__labels"><span>00:00</span><span>03:00</span><span>06:00</span><span>09:00</span><span>12:00</span></div>
+            </section>
+
+            <section class="np-card" id="devices" aria-labelledby="np-device-title">
+              <div class="np-card__head"><div><h2 class="np-card__title" id="np-device-title">Devices to watch</h2><p class="np-card__desc">Recently checked endpoints with notable states.</p></div><a class="np-btn np-btn--quiet np-btn--sm np-card__action" href="#devices">All devices<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
+              <div class="np-table-wrap" style="margin-top:16px"><table class="np-table"><thead><tr><th scope="col">Device</th><th scope="col">Status</th><th scope="col">Latency</th><th scope="col">Last check</th></tr></thead><tbody>
+                <tr><td><div class="np-device"><span class="np-device__icon"><svg class="np-inline-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-server"/></svg></span><span><p class="np-device__name">Jakarta core router</p><p class="np-device__id">RTR-JKT-01</p></span></div></td><td><span class="np-badge np-badge--success">Healthy</span></td><td class="np-mono">7.2 ms</td><td class="np-mono">12 sec ago</td></tr>
+                <tr><td><div class="np-device"><span class="np-device__icon"><svg class="np-inline-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-server"/></svg></span><span><p class="np-device__name">Edge gateway 04</p><p class="np-device__id">GW-EDGE-04</p></span></div></td><td><span class="np-badge np-badge--warning">Degraded</span></td><td class="np-mono">132 ms</td><td class="np-mono">21 sec ago</td></tr>
+                <tr><td><div class="np-device"><span class="np-device__icon"><svg class="np-inline-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-server"/></svg></span><span><p class="np-device__name">Branch switch 12</p><p class="np-device__id">SW-BDG-12</p></span></div></td><td><span class="np-badge np-badge--danger">Unreachable</span></td><td class="np-mono">—</td><td class="np-mono">2 min ago</td></tr>
+              </tbody></table></div>
+            </section>
+          </div>
+
+          <div class="np-stack">
+            <section class="np-card" id="alerts" aria-labelledby="np-alert-title">
+              <div class="np-card__head"><div><h2 class="np-card__title" id="np-alert-title">Active incidents</h2><p class="np-card__desc">Prioritized by severity.</p></div><span class="np-badge np-badge--danger">3 open</span></div>
+              <div class="np-health-list">
+                <div class="np-health-row"><span class="np-health-row__icon" style="color:var(--np-danger);background:var(--np-danger-wash)"><svg class="np-inline-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-alerts"/></svg></span><div class="np-health-row__copy"><p class="np-health-row__name">Branch switch unreachable</p><p class="np-health-row__meta">SW-BDG-12 · 2 min ago</p></div><span class="np-badge np-badge--danger">Critical</span></div>
+                <div class="np-health-row"><span class="np-health-row__icon" style="color:var(--np-warning);background:var(--np-warning-wash)"><svg class="np-inline-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-clock"/></svg></span><div class="np-health-row__copy"><p class="np-health-row__name">High response time</p><p class="np-health-row__meta">GW-EDGE-04 · 8 min ago</p></div><span class="np-badge np-badge--warning">Warning</span></div>
+                <div class="np-health-row"><span class="np-health-row__icon" style="color:var(--np-warning);background:var(--np-warning-wash)"><svg class="np-inline-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-network"/></svg></span><div class="np-health-row__copy"><p class="np-health-row__name">Packet loss over threshold</p><p class="np-health-row__meta">VPN-SBY-02 · 14 min ago</p></div><span class="np-badge np-badge--warning">Warning</span></div>
+              </div>
+            </section>
+
+            <section class="np-card" id="topology" aria-labelledby="np-topology-title">
+              <div class="np-card__head"><div><h2 class="np-card__title" id="np-topology-title">Network pulse</h2><p class="np-card__desc">Collector and polling health.</p></div><span class="np-status"><span class="np-status__dot"></span>Live</span></div>
+              <div class="np-health-list">
+                <div class="np-health-row"><span class="np-health-row__icon"><svg class="np-inline-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-server"/></svg></span><div class="np-health-row__copy"><p class="np-health-row__name">SNMP collector</p><p class="np-health-row__meta">Last poll cycle</p></div><span class="np-health-row__value">19 sec</span></div>
+                <div class="np-health-row"><span class="np-health-row__icon"><svg class="np-inline-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-route"/></svg></span><div class="np-health-row__copy"><p class="np-health-row__name">Probe success</p><p class="np-health-row__meta">Rolling success rate</p></div><span class="np-health-row__value">99.2%</span></div>
+                <div class="np-health-row"><span class="np-health-row__icon"><svg class="np-inline-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-analytics"/></svg></span><div class="np-health-row__copy"><p class="np-health-row__name">Metric ingestion</p><p class="np-health-row__meta">Queue processing</p></div><span class="np-health-row__value">Normal</span></div>
+              </div>
+            </section>
+
+            <section class="np-alert np-alert--warning" role="note"><svg class="np-inline-icon np-alert__icon" aria-hidden="true" style="color:var(--np-warning)" viewBox="0 0 24 24"><use href="#i-alerts"/></svg><div><p class="np-alert__title">One device needs attention</p><p class="np-alert__body">Open the incident queue to review the unreachable branch switch and its recent checks.</p></div></section>
+          </div>
+        </div>
+
+        <section class="np-section" id="ui-components" aria-labelledby="np-ui-title">
+          <div class="np-section__head"><div><p class="np-eyebrow">Reusable foundations</p><h2 class="np-h2" id="np-ui-title">UI component set</h2></div><p class="np-section__note">Preview states below are implemented in <code>css/netpulse.css</code>.</p></div>
+          <div class="np-showcase-grid">
+            <article class="np-card np-showcase"><p class="np-showcase__label">Buttons · actions</p><div class="np-showcase__row"><button class="np-btn np-btn--primary"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Primary</button><button class="np-btn np-btn--secondary">Secondary</button><button class="np-btn np-btn--outline">Outline</button><button class="np-btn np-btn--danger">Delete</button><button class="np-btn np-btn--secondary" disabled>Disabled</button><button class="np-btn np-btn--secondary np-btn--icon" aria-label="Notification preview"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bell"/></svg></button></div></article>
+            <article class="np-card np-showcase"><p class="np-showcase__label">Status · badges</p><div class="np-showcase__row"><span class="np-badge np-badge--success">Healthy</span><span class="np-badge np-badge--warning">Warning</span><span class="np-badge np-badge--danger">Critical</span><span class="np-badge np-badge--info">Informational</span><span class="np-badge np-badge--neutral">Maintenance</span></div><div class="np-showcase__row" style="margin-top:16px"><span class="np-status"><span class="np-status__dot"></span>Operational</span><span class="np-status np-status--warning"><span class="np-status__dot"></span>Degraded</span><span class="np-status np-status--danger"><span class="np-status__dot"></span>Offline</span></div></article>
+            <article class="np-card np-showcase"><p class="np-showcase__label">Inputs · search and filter</p><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px"><label class="np-field"><span class="np-label">Device name</span><input class="np-input" placeholder="e.g. core-router-01"></label><label class="np-field"><span class="np-label">Environment</span><select class="np-select"><option>Production</option><option>Staging</option><option>Development</option></select></label></div></article>
+            <article class="np-card np-showcase"><p class="np-showcase__label">Navigation · tabs</p><div class="np-showcase__row"><div class="np-tabs" role="tablist" aria-label="Metric selection"><button class="np-tab" type="button" role="tab" aria-selected="true">Latency</button><button class="np-tab" type="button" role="tab" aria-selected="false">Packet loss</button><button class="np-tab" type="button" role="tab" aria-selected="false">Throughput</button></div></div><p class="np-section__note" style="margin-top:14px">Current tab is marked using <code>aria-selected="true"</code>.</p></article>
+          </div>
+
+          <div class="np-section"><div class="np-section__head"><h3 class="np-h3">Icon family</h3><p class="np-section__note">Stroke icons · 1.7–1.9 px · rounded corners</p></div><div class="np-card np-showcase"><div class="np-icon-gallery">
+            <div class="np-icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-overview"/></svg><span>Overview</span></div><div class="np-icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-devices"/></svg><span>Devices</span></div><div class="np-icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-network"/></svg><span>Topology</span></div><div class="np-icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-alerts"/></svg><span>Alerts</span></div><div class="np-icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-analytics"/></svg><span>Analytics</span></div><div class="np-icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-users"/></svg><span>Users</span></div><div class="np-icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-settings"/></svg><span>Settings</span></div><div class="np-icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div><div class="np-icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bell"/></svg><span>Notifications</span></div><div class="np-icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-server"/></svg><span>Server</span></div><div class="np-icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-route"/></svg><span>Network path</span></div><div class="np-icon-tile"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-help"/></svg><span>Help</span></div>
+          </div></div></div>
+
+          <div class="np-section"><div class="np-section__head"><h3 class="np-h3">Color tokens</h3><p class="np-section__note">Semantic colors are reserved for system state.</p></div><div class="np-card np-showcase"><div class="np-color-row">
+            <div class="np-color-swatch"><div class="np-color-swatch__block" style="background:#0b1118"></div><span class="np-color-swatch__name">Graphite</span><span class="np-color-swatch__hex">#0B1118</span></div>
+            <div class="np-color-swatch"><div class="np-color-swatch__block" style="background:#131e2a"></div><span class="np-color-swatch__name">Panel</span><span class="np-color-swatch__hex">#131E2A</span></div>
+            <div class="np-color-swatch"><div class="np-color-swatch__block" style="background:#63e6d2"></div><span class="np-color-swatch__name">Signal mint</span><span class="np-color-swatch__hex">#63E6D2</span></div>
+            <div class="np-color-swatch"><div class="np-color-swatch__block" style="background:#a69bff"></div><span class="np-color-swatch__name">Analysis violet</span><span class="np-color-swatch__hex">#A69BFF</span></div>
+            <div class="np-color-swatch"><div class="np-color-swatch__block" style="background:#f3bd68"></div><span class="np-color-swatch__name">Warning amber</span><span class="np-color-swatch__hex">#F3BD68</span></div>
+            <div class="np-color-swatch"><div class="np-color-swatch__block" style="background:#ff8585"></div><span class="np-color-swatch__name">Critical coral</span><span class="np-color-swatch__hex">#FF8585</span></div>
+          </div></div></div>
+        </section>
+        <p class="np-footer-note">NetPulse UI Kit · handcrafted component reference. Dashboard figures and incidents are illustrative demo data, not live monitoring telemetry.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('np-theme-toggle');
+      const menuToggle = document.getElementById('np-menu-toggle');
+      const sidebar = document.getElementById('np-sidebar');
+
+      themeToggle?.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        themeToggle.setAttribute('aria-label', `Switch to ${next === 'dark' ? 'light' : 'dark'} theme`);
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0b1118' : '#f3f7f8');
+      });
+
+      const setMenuOpen = (open) => {
+        document.body.classList.toggle('np-nav-open', open);
+        menuToggle?.setAttribute('aria-expanded', String(open));
+        menuToggle?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      };
+      menuToggle?.addEventListener('click', () => setMenuOpen(!document.body.classList.contains('np-nav-open')));
+      sidebar?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenuOpen(false); });
+      document.addEventListener('click', event => {
+        if (document.body.classList.contains('np-nav-open') && !sidebar?.contains(event.target) && !menuToggle?.contains(event.target)) setMenuOpen(false);
+      });
+      document.querySelectorAll('.np-tabs').forEach(tablist => {
+        tablist.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener('click', () => {
+          tablist.querySelectorAll('[role="tab"]').forEach(item => item.setAttribute('aria-selected', String(item === tab)));
+        }));
+      });
+      document.getElementById('np-add-device')?.addEventListener('click', () => {
+        const button = document.getElementById('np-add-device');
+        const original = button.innerHTML;
+        button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg>Demo action';
+        button.setAttribute('aria-label', 'Add device button demo action triggered');
+        window.setTimeout(() => { button.innerHTML = original; button.setAttribute('aria-label', 'Add device'); }, 1600);
+      });
+    })();
+  </script>
+</body>
+</html>

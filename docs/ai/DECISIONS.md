@@ -43,3 +43,10 @@
 - **Options:** A) Keep Compose smoke on every push; B) disable Docker validation entirely; C) retain the smoke but run it manually after backend, frontend, and secret checks pass.
 - **Decision:** C. Regular CI validates code, tests, type checks, builds, audits, and secrets. The Docker Compose smoke job runs only via manual `workflow_dispatch` and depends on those checks.
 - **Consequence:** Docker testing is deferred, not waived. The Phase 0 integration gate remains open until the manual container smoke passes at the agreed final-integration point.
+
+## ADR-007 — Keep the browser login same-origin through a Next.js proxy
+
+- **Status:** Accepted on 2026-11-24.
+- **Context:** The backend owns the HttpOnly session cookie, while the Next.js UI runs on a separate origin in local and Compose development.
+- **Decision:** Submit login through `/api/v1/auth/login` in Next.js, proxy to `API_INTERNAL_URL`, and forward `Set-Cookie` without exposing the session token to JavaScript.
+- **Consequence:** The UI avoids CORS/session-token duplication. A successful browser E2E check remains required before production sign-off.

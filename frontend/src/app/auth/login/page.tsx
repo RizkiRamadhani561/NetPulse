@@ -1,167 +1,143 @@
 'use client';
 
-import { useState } from 'react';
+import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import styles from './login.module.css';
+
+type LoginError = { error?: { message?: string } };
 
 export default function LoginPage() {
-  const router = useRouter();
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setError('');
     setLoading(true);
 
     try {
-      const res = await fetch('/api/v1/auth/login', {
+      const response = await fetch('/api/v1/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ username, password, remember_me: rememberMe }),
       });
 
-      if (res.status === 429) {
-        setError('Too many login attempts. Please try again in 1 minute.');
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as LoginError | null;
+        setError(payload?.error?.message ?? 'Login failed. Check your username and password.');
         return;
       }
 
-      if (res.status === 423) {
-        setError('Account locked due to multiple failed attempts. Try again in 15 minutes.');
-        return;
-      }
-
-      if (!res.ok) {
-        const data = await res.json();
-        setError(data.detail || 'Login failed');
-        return;
-      }
-
-      // Remember me: store email in localStorage for 30 days
       if (rememberMe) {
-        const expiresAt = new Date();
-        expiresAt.setDate(expiresAt.getDate() + 30);
-        localStorage.setItem('rememberedEmail', email);
-        localStorage.setItem('rememberedEmailExpiry', expiresAt.toISOString());
+        const expiryDate = new Date();
+        expiryDate.setDate(expiryDate.getDate() + 30);
+        localStorage.setItem('rememberMe_expiry', expiryDate.toISOString());
+        localStorage.setItem('rememberMe_username', username);
+      } else {
+        localStorage.removeItem('rememberMe_expiry');
+        localStorage.removeItem('rememberMe_username');
       }
 
-      // Redirect to dashboard
-      router.push('/dashboard');
-    } catch (err) {
+      router.push('/');
+    } catch {
       setError('Network error. Please try again.');
-      console.error(err);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ width: '100%', maxWidth: '400px', padding: '2rem' }}>
-        <h1 style={{ marginBottom: '2rem', textAlign: 'center' }}>NetPulse Login</h1>
+    <main className={styles.container}>
+      <section className={styles.card} aria-labelledby="login-title">
+        <div className={styles.header}>
+          <h1 id="login-title" className={styles.title}>NetPulse</h1>
+          <p className={styles.subtitle}>Network Monitoring Dashboard</p>
+        </div>
 
-        <form onSubmit={handleSubmit}>
-          {/* Email */}
-          <div style={{ marginBottom: '1rem' }}>
-            <label htmlFor="email" style={{ display: 'block', marginBottom: '0.5rem' }}>
-              Email
-            </label>
+        {error ? (
+          <div className={`alert alert-danger ${styles.alert}`} role="alert" aria-live="polite">
+            <div>
+              <div className={styles.alertHeader}>Login Failed</div>
+              <div className={styles.alertMessage}>{error}</div>
+            </div>
+          </div>
+        ) : null}
+
+        <form onSubmit={handleSubmit} className={styles.form} noValidate>
+          <div className={styles.formGroup}>
+            <label htmlFor="username" className="label">Username</label>
             <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              id="username"
+              name="username"
+              type="text"
+              value={username}
+              onChange={(event) => setUsername(event.target.value)}
+              placeholder="admin"
+              autoComplete="username"
+              spellCheck={false}
+              className="input"
               required
-              style={{ width: '100%', padding: '0.5rem', boxSizing: 'border-box' }}
               disabled={loading}
             />
           </div>
 
-          {/* Password with visibility toggle */}
-          <div style={{ marginBottom: '1rem' }}>
-            <label htmlFor="password" style={{ display: 'block', marginBottom: '0.5rem' }}>
-              Password
-            </label>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div className={styles.formGroup}>
+            <label htmlFor="password" className="label">Password</label>
+            <div className={styles.passwordWrapper}>
               <input
                 id="password"
+                name="password"
                 type={showPassword ? 'text' : 'password'}
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="Enter your password…"
+                autoComplete="current-password"
+                className={`input ${styles.passwordInput}`}
                 required
-                style={{ flex: 1, padding: '0.5rem' }}
                 disabled={loading}
               />
               <button
                 type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                style={{
-                  padding: '0.5rem 1rem',
-                  backgroundColor: 'var(--surface)',
-                  border: '1px solid var(--border)',
-                  borderRadius: '4px',
-                  cursor: 'pointer',
-                }}
+                onClick={() => setShowPassword((visible) => !visible)}
+                className={styles.toggleBtn}
                 disabled={loading}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showPassword}
               >
                 {showPassword ? 'Hide' : 'Show'}
               </button>
             </div>
           </div>
 
-          {/* Remember me checkbox */}
-          <div style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div className={styles.rememberMe}>
             <input
               id="rememberMe"
+              name="remember_me"
               type="checkbox"
               checked={rememberMe}
-              onChange={(e) => setRememberMe(e.target.checked)}
+              onChange={(event) => setRememberMe(event.target.checked)}
               disabled={loading}
+              className={styles.checkbox}
             />
-            <label htmlFor="rememberMe" style={{ cursor: 'pointer' }}>
-              Remember me for 30 days
-            </label>
+            <label htmlFor="rememberMe" className={styles.checkboxLabel}>Remember me for 30 days</label>
           </div>
 
-          {/* Error message */}
-          {error && (
-            <div
-              style={{
-                padding: '1rem',
-                marginBottom: '1rem',
-                backgroundColor: 'rgba(248, 81, 73, 0.1)',
-                color: '#F85149',
-                borderRadius: '6px',
-                border: '1px solid #F85149',
-              }}
-            >
-              {error}
-            </div>
-          )}
-
-          {/* Submit button */}
-          <button
-            type="submit"
-            disabled={loading}
-            style={{
-              width: '100%',
-              padding: '0.75rem',
-              backgroundColor: loading ? 'var(--border)' : 'var(--brand)',
-              color: 'white',
-              border: 'none',
-              borderRadius: '6px',
-              cursor: loading ? 'not-allowed' : 'pointer',
-              fontSize: '1rem',
-              fontWeight: 'bold',
-            }}
-          >
-            {loading ? 'Logging in...' : 'Login'}
+          <button type="submit" className="btn btn-primary" disabled={loading}>
+            {loading ? 'Signing in…' : 'Sign In'}
           </button>
         </form>
-      </div>
-    </div>
+
+        <div className={styles.footer}>
+          <p className={styles.footerText}>
+            Don&apos;t have an account? <a href="/auth/register" className={styles.footerLink}>Sign up here</a>
+          </p>
+        </div>
+      </section>
+    </main>
   );
 }

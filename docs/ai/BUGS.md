@@ -16,3 +16,14 @@
 | BUG-002 | Medium | Resolved | Docker builds initially hit a transient npm registry ECONNRESET during npm ci. | Retry flags allowed both images to build in the run linked from earlier CI; runtime then exposed BUG-004. |
 
 Other findings remain open until verified with evidence.
+
+## 2026-11-24 resolved findings
+
+| ID | Severity | Status | Summary | Evidence |
+|---|---|---|---|---|
+| BUG-006 | High | Resolved for MVP | AUTH-02 helpers were present but the login endpoint did not enforce them; the login UI also sent `email` and expected a token body while the API accepts `username` and sets an HttpOnly cookie. | `backend/tests/test_setup.py` endpoint regression passes; frontend TypeScript and production build pass. |
+| BUG-007 | Medium | Resolved for MVP | The supplied `np-*` UI kit was present but not imported by the Next app, leaving dashboard components without their design-system CSS. | `frontend/src/app/layout.tsx` imports the kit stylesheet; production build passes. |
+
+## 2026-11-24 remaining verification notes
+
+- The production UI audit harness created an empty summary (`failures: []`, `auditResults: []`), so no axe pass is claimed. Re-run after fixing Chromium/harness execution.
