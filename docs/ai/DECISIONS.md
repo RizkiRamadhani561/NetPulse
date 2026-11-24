@@ -50,3 +50,10 @@
 - **Context:** The backend owns the HttpOnly session cookie, while the Next.js UI runs on a separate origin in local and Compose development.
 - **Decision:** Submit login through `/api/v1/auth/login` in Next.js, proxy to `API_INTERNAL_URL`, and forward `Set-Cookie` without exposing the session token to JavaScript.
 - **Consequence:** The UI avoids CORS/session-token duplication. A successful browser E2E check remains required before production sign-off.
+
+## ADR-008 — Dashboard visual system and motion
+
+- **Status:** Accepted on 2026-10-17.
+- **Context:** The dashboard needs a coherent visual foundation before monitoring modules are implemented; the UI must not imply live telemetry or make planned controls appear functional.
+- **Decision:** Use slate surfaces, teal as the primary accent, restrained transitions, keyboard-visible focus states, and `prefers-reduced-motion`. Planned modules remain disabled and preview metrics remain empty until real data exists.
+- **Consequence:** The dashboard is visually usable while preserving honest empty/loading states; production monitoring readiness is not implied.

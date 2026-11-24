@@ -6,6 +6,7 @@ Last updated: 2026-11-24 (WIB)
 
 - **Phase:** 1 — MVP; AUTH-02 MVP slice complete, remaining Phase 1 work is AUTH-03, AUTH-04, and final integration gates.
 - **Implementation status:** In-memory rate limiting and lockout are integrated into login (5 attempts/minute per IP, 15-minute lockout after 10 failures). The Next.js login proxy forwards the backend HttpOnly session cookie. The login UI uses the backend username/remember-me contract. The dashboard shell now loads its missing visual styles in the live app, including responsive sidebar, metric cards, panels, graph empty state, and footer.
+- The dashboard UI/UX refresh is integrated with teal/slate tokens, Indonesian/English copy, keyboard-visible focus behavior, and reduced-motion support. Monitoring data remains intentionally empty until the device/collector phase is implemented.
 - **Repository:** RizkiRamadhani561/NetPulse, private, default branch main.
 
 ## AUTH-02 rate limiting & lockout (verified for MVP slice)

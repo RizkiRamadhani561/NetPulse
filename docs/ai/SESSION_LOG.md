@@ -242,3 +242,9 @@
 - Added the missing dashboard shell styles to `frontend/src/app/globals.css`: dark operations-console layout, navigation, metric cards, empty graph state, setup checklist, activity/version panels, focusable controls, and responsive breakpoints for tablet/mobile widths.
 - Browser hot-reload verification confirmed the dashboard styles are now applied. Frontend typecheck and editor diagnostics passed; production build remains part of the final verification sweep.
 
+### Remote UI integration merge — 2026-11-24
+
+- The remote branch contained two UI integration commits that were ahead of the local branch. They were fetched and merged without force-push.
+- Resolved documentation conflicts by preserving the local auth/session evidence and recording the remote dashboard visual-system decision separately as ADR-008.
+- Preserved the local dashboard styling fix because it directly addresses the reported unstyled page; remote dashboard components, copy, workflow, and browser-audit updates were retained by the merge.
+
